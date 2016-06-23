@@ -5,7 +5,7 @@ Tasks:
 - [ ] User sign up - Eric
 - [ ] Queueing
 - [ ] Game logic (game engine)
-- [ ] Tournament manager
+- [ ] Tournament manager - Eric
 - [ ] Player starter kit
 - [ ] Game visualizer (taking game state to visualize on the web)
 
