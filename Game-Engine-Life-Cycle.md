@@ -3,6 +3,7 @@
 Game engine life cycle message flow from tournament manager.
 
 Message flow:
+
 1. Send `onCreate` to bots and game engine
 2. Game player clients and game engine will respond with `ready/ack`
 3. Send `onStart` to game engine
