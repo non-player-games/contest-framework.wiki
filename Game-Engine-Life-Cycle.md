@@ -1,28 +1,14 @@
 ## Introduction
-This is a place to hold the game interface
 
-## Functions and Description
+Game engine life cycle message flow from tournament manager.
 
-Function Name | Parameter | Description
----|---|---
-game_setup | none | Serve as constructor for Game Engine to set up the game
-game_start | none | Tell the game engine to start the game
-turn_start | none | Initialize the turn (cleanup, etc ...)
-turn_finish | none | Finishing the turn (resolving orders, scoring ... etc)
-game_finish | none | Finishing up the game (scroing)
-
-
-## Considering functions
-Function Name | Parameter | Description
----|---|---
-kill_player | player | Remove a player from the game (due to crash/timed out ... etc) [bot cause]
-is_alive | player | Return boolean about player is still playing (maybe removed by game mechanics[lose])
-game_over | none | Return boolean about whether game is over due to the terminal condition
-get_state | none | Get the current game state for the streaming format
-player_start | none | Send minimal starting information to get bot load up
-get_player_state | player | Get the state of play from the game engine
-do_moves | player, moves | processes a player's moves
-do_all_moves | bot_moves | process all bots' moves at once
-get_scores | none | used for ranking
-get_stats | none | used for visualizer
-get_replay | none | get compact replay of the game
+Message flow:
+1. Send `onCreate` to bots and game engine
+2. Game player clients and game engine will respond with `ready/ack`
+3. Send `onStart` to game engine
+4. Send `turnStart` to game engine (maybe with game player client id one by one)
+5. Game engine responds with current game state for certain game player client
+6. Proxy this game state to game player client via `turnStart`
+7. Bot responds with their move
+8. Proxy moves to game engine via `turnFinish`
+9. Game engine may respond with `turnStart` (go back to step 4) or `gameFinish` with game outcome
