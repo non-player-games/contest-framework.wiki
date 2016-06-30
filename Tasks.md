@@ -3,8 +3,8 @@ This page is to capture what else needs to be done for the project
 Tasks:
 
 - [ ] User sign up - Eric
-- [ ] Queueing
-- [ ] Game logic (game engine)
+- [ ] Queueing - Tony
+- [ ] Game logic (game engine) - Seung
 - [ ] Tournament manager - Eric
 - [ ] Player starter kit
 - [ ] Game visualizer (taking game state to visualize on the web)
