@@ -1,3 +1,4 @@
+```
 / render index webapp
 
 /api/v1/user/signup
@@ -13,3 +14,4 @@ GET
 /api/v1/game/:gameType/training/:gameId
 /api/v1/game/:gameType/arena/:gameId
 /api/v1/game/:gameType/match/:gameId
+```
