@@ -101,7 +101,24 @@ noop
 
   manager <- gameEngine
   {
-    type: 'turnStart | gameFinish',
+    type: 'turnStart',
+    payload: {
+      gid: 0,
+      players: [
+        {
+          pid: 0,
+          health: 'okay'
+        },
+        {
+          pid: 1,
+          health: 'killed | dead',
+          reason?: 'bad move'
+        }
+      ]
+    }
+  }
+  {
+    type: 'gameFinish',
     // turn start goes back to step 4,
     // game finish with payload as outcome
     payload: {
