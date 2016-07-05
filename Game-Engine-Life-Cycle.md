@@ -20,8 +20,104 @@ Message flow:
 ```json
 {
   "action": "onCreate | onStart | getState | processMoves",
-  "body": {
+  "payload": {
     // whatever
   }
 }
+```
+
+# More Detail
+
+```
+1. onCreate
+
+  gameEngine <- manager
+  {
+    type: 'onCreate'
+  }
+
+  manager <- gameEngine
+  {
+    gid: 0
+  }
+
+2. onStart
+
+noop
+
+3. getState
+
+  gameEngine <- manager
+  {
+    type: 'getState',
+    payload: {
+      gid: 0,
+      pid: 0
+    }
+  }
+
+  manager <- gameEngine
+  {
+    // state for player
+  }
+
+4. turnStart
+
+  botClient <- manager
+  {
+    type: 'turnStart',
+    payload: {
+      // state from game engine
+    }
+  }
+
+  manager <- botClient
+  {
+    // move 
+  }
+
+5. processMove
+
+  gameEngine <- manager
+  {
+    type: 'processMove',
+    payload: {
+      gid: 0,
+      moves: [
+        {
+          // move from bot 1
+          pid: 0,
+          move: { }
+        },
+        {
+          // move from bot 2
+          pid: 0,
+          move: { }
+        },
+        // ...
+      ]
+    }
+  }
+
+  manager <- gameEngine
+  {
+    type: 'turnStart | gameFinish',
+    // turn start goes back to step 4,
+    // game finish with payload as outcome
+    payload: {
+        gid: 0,
+        scores: [
+        // outcome if game is finished
+        {
+          pid: 1,
+          score: 100
+        },
+        {
+          pid: 2,
+          score: 94
+        },
+        // ... with score to indicate win or lose
+      ]
+    }
+  }
 ```
